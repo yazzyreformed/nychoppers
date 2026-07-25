@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Renk sistemi — New York Choppers (afiş + logo örneklemesi) ───
+   Vintage Americana / NY bodega paleti — kimlik.md §2
+   Eşleştirme: krem zemin→maroon başlık · maroon zemin→krem/gold yazı
+               navy yalnız aksan (bıçak, rozet) · gold hep kontur, düz zemin değil
+─────────────────────────────────────────────────────────────── */
+:root {
+  --primary:  #76120c;   /* maroon — birincil marka rengi          */
+  --navy:     #054467;   /* petrol-lacivert — ikincil aksan         */
+  --accent:   #c9a24a;   /* gold/hardal — kontur & ince vurgu       */
+  --light:    #e1decc;   /* krem/fildişi — ana zemin                */
+  --ink:      #2b2320;   /* koyu kahve-siyah — gövde metin          */
+  --muted:    rgba(43, 35, 32, 0.5); /* soluk metin                 */
+}
+
+/* ─── Temel ─── */
+html {
+  scroll-behavior: smooth;
+  /* iOS/Android: cihaz döndürünce/otomatik font büyütmeyi engelle → tipografi
+     tüm telefonlarda tasarlandığı gibi kalır. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--light);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Yatay taşma kilidi — hiçbir bölüm ekranı yana kaydıramaz (mobilde en sık
+     görülen kusur). overflow-x:clip layout'u bozmadan taşmayı keser. */
+  overflow-x: clip;
+  /* Yana çekişte "lastik bantı" ve sayfa geçişini engelle. */
+  overscroll-behavior-x: none;
+}
+
+/* Dokunmatik: mavi tap-highlight kutusunu kaldır, tıklanabilirlerde highlight'ı
+   sadeleştir; media/link seçimini kilitleme dışında bırak. */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+[role="button"] {
+  touch-action: manipulation; /* çift dokunuş-yakınlaştırma gecikmesini kaldırır */
+}
+
+/* Görseller taşmaz — güvenlik ağı (bir görsel yanlışlıkla genişlerse ekranı
+   yana kaydırmasın). */
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+/* Safe-area yardımcıları (çentikli telefonlar — viewportFit:cover ile birlikte) */
+.safe-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ─── Marquee keyframes (MusteriYorumlari) ─── */
+@keyframes scrollLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes scrollRight {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* ─── Scrollbar gizle (carousel'lar için) ─── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Hareket azaltma tercihi — sistemi kısıtlı animasyona geçir ─── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

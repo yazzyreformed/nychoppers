@@ -1,0 +1,49 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# misc
+.DS_Store
+*.pem
+.env*
+
+# vercel
+.vercel
+
+# local QA / agent work
+/.playwright-cli/
+/output/
+/app/lab/
+/components/dev/
+/components/lab/
+/components/sections/FlexB.tsx
+/scripts/
+
+# local palette tool
+/public/__dev/
+
+# superseded media variants (kept locally, not shipped)
+/public/afis-scroll/sahne-1/alt-slogan-v2.png
+/public/afis-scroll/sahne-1/alt-slogan.png
+/public/afis-scroll/sahne-1/baslik-v2.png
+/public/afis-scroll/sahne-1/baslik.png
+/public/afis-scroll/sahne-1/metin-v2.png
+/public/afis-scroll/sahne-1/metin.png
+/public/afis-scroll/sahne-1/nyc-rozet.png
+/public/afis-scroll/sahne-2/alt-logo-v2.png
+/public/afis-scroll/sahne-2/alt-logo.png
+/public/afis-scroll/sahne-2/orta-yazi-v2.png
+/public/afis-scroll/sahne-2/orta-yazi.png
+/public/afis-scroll/sahne-3/choppers-v2.png
+/public/afis-scroll/sahne-3/choppers.png
+/public/afis-scroll/sahne-3/nyc-v2.png
+/public/afis-scroll/sahne-3/nyc.png
+/public/karsilama/hand-bottom-left.png
+/public/karsilama/hand-top-right.png
+/public/navbar/order_blue.png
+/public/navbar/order_red.png

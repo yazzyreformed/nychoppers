@@ -1,0 +1,8 @@
+# Local design and QA tools
+public/__dev/
+app/lab/
+components/dev/
+components/lab/
+output/
+.playwright-cli/
+scripts/

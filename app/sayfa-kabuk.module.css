@@ -1,0 +1,119 @@
+/* ═══════════════════════════════════════════════════════════════
+   Sayfa kabuğu — menü sayfasının damalı + krem arkaplan dili
+   (İletişim ve Hakkımızda ortak). Krem zemin + sol/sağ dikey navy
+   checker şeritleri (CSS conic-gradient, görsel değil).
+═══════════════════════════════════════════════════════════════ */
+
+.shell {
+  position: relative;
+  overflow: clip;
+  background: #efe4ce;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding-top: 85px;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  /* Yatay padding damalı şeritleri (sol/sağ) net geçecek kadar geniş — yazı
+     kenara/şeride yapışmaz. Ara genişliklerde (tablet) şerit ~5rem'e çıktığı
+     için vw payı yüksek tutuldu. */
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(2.25rem, 9vw, 5.5rem) clamp(5rem, 9vw, 8rem);
+}
+
+/* Üst başlık — navbar png ortalı + tek satır alt yazı */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(0.9rem, 1.8vw, 1.35rem);
+  margin-bottom: clamp(2.75rem, 6vw, 5rem);
+}
+
+.titlePng {
+  display: block;
+  width: auto;
+  height: clamp(2.6rem, 6.5vw, 5rem);
+}
+
+.subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 1.2vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Damalı şeritler — menü ile birebir aynı ölçü */
+.checker {
+  --cell: clamp(2rem, 3.7vw, 2.6rem);
+  position: absolute;
+  z-index: 0;
+  top: 85px;
+  bottom: 0;
+  width: calc(var(--cell) * 2);
+  opacity: 1;
+  background-image: conic-gradient(
+    from 90deg,
+    var(--navy) 25%,
+    transparent 0 50%,
+    var(--navy) 0 75%,
+    transparent 0
+  );
+  background-size: calc(var(--cell) * 2) calc(var(--cell) * 2);
+}
+
+/* Footer'ı şeffaflaştır (Footer menu-variant opak cream veriyor) → sağ/sol
+   damalar footer bölgesinde de görünsün. Yalnız bu kabuğu kullanan
+   sayfalarda (İletişim + Hakkımızda), menü sayfası etkilenmez. */
+.shell > footer {
+  background-color: transparent !important;
+  /* İçeriği damalı şeritlerin gerisinden içeri al (şerit ≈ 6rem) */
+  padding-inline: clamp(3.75rem, 6vw, 7.25rem);
+}
+
+.checkerLeft {
+  left: clamp(0.65rem, 1.25vw, 1rem);
+}
+
+.checkerRight {
+  right: clamp(0.65rem, 1.25vw, 1rem);
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: 65px;
+  }
+
+  .content {
+    /* Mobilde şerit sol 0.35rem + genişlik ~2.5rem = ~2.85rem; yatay padding
+       bunu rahat geçsin diye 3.6rem tabana çekildi. */
+    padding: clamp(2.75rem, 12vw, 4rem) clamp(3.6rem, 13vw, 5rem) clamp(4rem, 16vw, 6rem);
+  }
+
+  .titlePng {
+    height: clamp(2.1rem, 9vw, 3.2rem);
+  }
+
+  .checker {
+    --cell: clamp(1.05rem, 5.4vw, 1.45rem);
+    top: 65px;
+  }
+
+  .checkerLeft {
+    left: 0.35rem;
+  }
+
+  .checkerRight {
+    right: 0.35rem;
+  }
+}

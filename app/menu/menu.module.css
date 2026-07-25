@@ -1,0 +1,142 @@
+.shell {
+  position: relative;
+  overflow: clip;
+  background: #efe4ce;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding-top: 85px;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1080px);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 7vw, 6.5rem) clamp(5.6rem, 9vw, 7.5rem) clamp(5rem, 9vw, 8rem);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brandLogo {
+  display: block;
+  width: min(100%, 650px);
+  height: auto;
+}
+
+.title {
+  width: clamp(9rem, 20vw, 15.5rem);
+  margin: clamp(1.25rem, 2.7vw, 2.25rem) 0 clamp(3.25rem, 6vw, 5.5rem);
+  line-height: 0;
+}
+
+.title img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.07fr) minmax(0, 0.93fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(2.75rem, 5vw, 4.75rem);
+}
+
+.menuBlock {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.anchorBlock {
+  scroll-margin-top: 105px;
+}
+
+.checker {
+  --cell: clamp(2rem, 3.7vw, 2.6rem);
+  position: absolute;
+  z-index: 20;
+  top: 85px;
+  bottom: 0;
+  width: calc(var(--cell) * 2);
+  opacity: 1;
+  background-image: conic-gradient(
+    from 90deg,
+    var(--navy) 25%,
+    transparent 0 50%,
+    var(--navy) 0 75%,
+    transparent 0
+  );
+  background-size: calc(var(--cell) * 2) calc(var(--cell) * 2);
+}
+
+.checkerLeft {
+  left: clamp(0.65rem, 1.25vw, 1rem);
+}
+
+.checkerRight {
+  right: clamp(0.65rem, 1.25vw, 1rem);
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: 65px;
+  }
+
+  .content {
+    padding:
+      clamp(2.75rem, 12vw, 4rem)
+      clamp(3.7rem, 16vw, 5rem)
+      clamp(4rem, 16vw, 6rem);
+  }
+
+  .brandLogo {
+    width: min(100%, 34rem);
+  }
+
+  .title {
+    width: clamp(8rem, 42vw, 11rem);
+    margin-bottom: clamp(3rem, 13vw, 4.5rem);
+  }
+
+  .menuGrid {
+    grid-template-columns: 1fr;
+    gap: clamp(2.75rem, 12vw, 4.5rem);
+  }
+
+  .column {
+    gap: clamp(2.75rem, 12vw, 4.5rem);
+  }
+
+  .checker {
+    --cell: clamp(1.05rem, 5.4vw, 1.45rem);
+    top: 65px;
+  }
+
+  .anchorBlock {
+    scroll-margin-top: 82px;
+  }
+
+  .checkerLeft {
+    left: 0.35rem;
+  }
+
+  .checkerRight {
+    right: 0.35rem;
+  }
+}
