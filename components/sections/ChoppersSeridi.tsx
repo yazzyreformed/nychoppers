@@ -58,7 +58,7 @@ export default function ChoppersSeridi() {
           --logo-yuksekligi: clamp(7.5rem, 12.5vw, 11.75rem);
           --eleman-araligi: clamp(1.35rem, 2.4vw, 2.9rem);
           position: relative;
-          overflow: clip;
+          overflow: hidden; /* iOS Safari <16 'clip'i geçersiz sayıp atıyordu */
           width: 100%;
           padding-block: clamp(2rem, 3.4vw, 3.75rem);
           background: var(--navy);
@@ -66,6 +66,7 @@ export default function ChoppersSeridi() {
 
         .choppers-seridi-iz {
           display: flex;
+          flex-flow: row nowrap; /* iOS'ta satırın dikeye düşmesini engelle */
           width: max-content;
           will-change: transform;
           animation: choppers-saga-akis 42s linear infinite;
@@ -73,6 +74,7 @@ export default function ChoppersSeridi() {
 
         :global(.choppers-seridi-grup) {
           display: flex;
+          flex-flow: row nowrap;
           flex: none;
           align-items: center;
           gap: var(--eleman-araligi);
